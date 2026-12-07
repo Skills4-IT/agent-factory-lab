@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A small task list for the Agent Factory Lab.">
+    <title>Agent Factory Task List</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main class="panel">
+      <header>
+        <p class="eyebrow">Skills4-IT course lab</p>
+        <h1>Task list</h1>
+        <p>Add tasks, mark them complete, and come back to them after a reload.</p>
+      </header>
+
+      <form id="task-form">
+        <label for="task-title">New task</label>
+        <div class="form-row">
+          <input id="task-title" name="title" autocomplete="off" required maxlength="120">
+          <button type="submit">Add task</button>
+        </div>
+      </form>
+
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul id="task-list" aria-label="Tasks"></ul>
+    </main>
+  </body>
+</html>
