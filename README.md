@@ -53,6 +53,8 @@ Copilot SDK is bewust geen dependency van deze lab. Gebruik dat eventueel als ve
 
 > **Belangrijk:** dit is een publieke cursusdemo. Gebruik geen productiegegevens of secrets in issues. De workflows starten alleen wanneer een maintainer een expliciet routelabel toevoegt. Agents openen PR's; een mens blijft verantwoordelijk voor review en merge.
 
+De `main`-branch is ingericht met branch protection: een PR, één menselijke goedkeuring, de geslaagde statuscheck `test` en opgeloste reviewconversaties zijn vereist. Directe pushes, force pushes en verwijderen van de branch zijn geblokkeerd.
+
 ## Aan de slag
 
 1. Lees de [docentengids](DOCENT_GIDS.md) en controleer de repository-instellingen en vereiste secrets.

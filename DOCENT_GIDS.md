@@ -22,6 +22,7 @@ Voer dit uit voordat je de les geeft:
    ```
 
 6. Controleer in GitHub Actions dat de twee factory-workflows en de CI-workflow beschikbaar zijn. Test eerst met een klein, niet-gevoelig issue.
+7. De `main`-branch vereist al één goedkeuring, de CI-check `test` en opgeloste reviewconversaties. Als je dit lab naar een andere repository kopieert, stel vergelijkbare branch protection daar afzonderlijk in.
 
 **Let op:** als organisatiebeleid, Copilot-entitlement of PAT-toestemming ontbreekt, kan de route veilig stoppen vóór toewijzing. Los dat op met een beheerder; verbreed niet zomaar tokenrechten.
 
