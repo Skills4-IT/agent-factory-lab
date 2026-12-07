@@ -32,7 +32,7 @@ flowchart LR
 - **GitHub Copilot coding agent**: voert de toegewezen ontwikkeltaak uit en opent een PR.
 - **Custom agents en skills**: bieden herbruikbare, afgebakende specialismen.
 - **GitHub Actions**: valideert elke PR met de tests.
-- **GitHub MCP**: optionele uitbreiding voor agents die extra GitHub-context nodig hebben. De basisdemo gebruikt de GitHub-workflow-integratie; MCP is niet nodig om de factory-route te demonstreren.
+- **GitHub MCP**: optionele uitbreiding voor Copilot Chat in VS Code. De gedeelde `.vscode/mcp.json` gebruikt de officiële remote server; iedere deelnemer autoriseert zelf via OAuth. MCP is niet nodig om de factory-route te demonstreren.
 
 Copilot SDK is bewust geen dependency van deze lab. Gebruik dat eventueel als vervolgmodule om zelf een factory-orchestrator te bouwen.
 
@@ -56,13 +56,29 @@ Copilot SDK is bewust geen dependency van deze lab. Gebruik dat eventueel als ve
 ## Aan de slag
 
 1. Lees de [docentengids](DOCENT_GIDS.md) en controleer de repository-instellingen en vereiste secrets.
-2. Maak in GitHub de labels `factory:feature-ready` en `factory:bug-ready` aan.
+2. Controleer dat de labels `factory:feature-ready` en `factory:bug-ready` bestaan.
 3. Maak een testissue met het feature- of bugtemplate. Controleer de inhoud voordat je een van de routelabels toevoegt.
 4. Voeg **één** routelabel toe. De bijbehorende workflow controleert de opdracht en wijst die, als het issue voldoende duidelijk is, toe aan het gekoppelde Copilot-profiel.
 5. Volg de coding-agent-sessie en de PR. De CI-workflow voert `npm test` uit.
 6. Bekijk de wijzigingen, checks en eventuele reviewbevindingen. Merge alleen na menselijke goedkeuring.
 
 Als een issue niet duidelijk genoeg is, hoort de workflow om ontbrekende informatie te vragen en geen coding-agent-taak te starten.
+
+## Lokaal ontwikkelen
+
+Voer de tests uit met:
+
+```powershell
+npm test
+```
+
+Je kunt de webapp lokaal bekijken met een statische server, bijvoorbeeld:
+
+```powershell
+python -m http.server 8000
+```
+
+Open daarna `http://localhost:8000`. Stop de server met `Ctrl+C`.
 
 ## Agentcatalogus
 
@@ -80,5 +96,6 @@ De routelabels zijn een bewuste menselijke controle vóór agent-uitvoering. De 
 - `.github/workflows/ci.yml`: testgate voor pull requests.
 - `.github/agents/`: profielen die aan de routes gekoppeld zijn.
 - `.github/skills/`: herbruikbare instructies voor intake, implementatie en review.
+- `.vscode/mcp.json`: optionele GitHub MCP Server-configuratie voor VS Code.
 - `DOCENT_GIDS.md`: lesopzet, exacte prompts en controlepunten.
 - `src/` en `tests/`: kleine takenlijst-app als veilig oefendoel.

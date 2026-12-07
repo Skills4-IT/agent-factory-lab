@@ -14,7 +14,7 @@ Voer dit uit voordat je de les geeft:
 1. Controleer dat Copilot coding agent beschikbaar is in deze repository en dat GitHub Actions is ingeschakeld.
 2. Laat een organisatiebeheerder controleren of GitHub Agentic Workflows Copilot CLI-gebruik mag factureren. Als de organisatie dat niet toestaat, configureer dan het door GitHub ondersteunde `COPILOT_GITHUB_TOKEN`-secret.
 3. Maak een fine-grained PAT voor uitsluitend deze repository en sla die op als repository Actions secret `GH_AW_AGENT_TOKEN`. Ken alleen de vereiste rechten toe: metadata read; actions, contents, issues en pull requests read/write. Gebruik geen PAT in een bestand, issue of prompt.
-4. Maak de labels `factory:feature-ready` en `factory:bug-ready`.
+4. Controleer dat de labels `factory:feature-ready` en `factory:bug-ready` bestaan.
 5. Compileer gewijzigde workflow-bronbestanden en commit zowel de `.md`-bronnen als de gegenereerde `.lock.yml`-bestanden:
 
    ```powershell
@@ -116,7 +116,7 @@ Review deze pull request tegen het gekoppelde issue en de acceptatiecriteria. Ge
 
 ### Bonus: GitHub MCP
 
-Als GitHub MCP Server beschikbaar is in de Copilot-omgeving, laat deelnemers die read-only gebruiken om het gekoppelde issue, PR-bestanden, checks en relevante repositorycontext op te halen. Vergelijk die context met de PR-review. Houd de factory-start en toewijzing via de expliciete routelabels en GitHub Agentic Workflow; geef MCP niet onnodig schrijfrechten en zet geen tokens in prompts of bestanden.
+In VS Code kan een deelnemer de gedeelde `.vscode/mcp.json` starten en de GitHub-login via OAuth autoriseren. Laat GitHub MCP gebruiken om het gekoppelde issue, PR-bestanden, checks en relevante repositorycontext op te halen en vergelijk die context met de PR-review. Houd de factory-start en toewijzing via de expliciete routelabels en GitHub Agentic Workflow. Laat deelnemers alleen de MCP-acties goedkeuren die ze nodig hebben; zet geen tokens in prompts of bestanden.
 
 ## Nabespreking
 
