@@ -22,7 +22,7 @@ Voer dit uit voordat je de les geeft:
    ```
 
 6. Controleer in GitHub Actions dat de twee factory-workflows en de CI-workflow beschikbaar zijn. Test eerst met een klein, niet-gevoelig issue.
-7. De `main`-branch vereist al één goedkeuring, de CI-check `test` en opgeloste reviewconversaties. Als je dit lab naar een andere repository kopieert, stel vergelijkbare branch protection daar afzonderlijk in.
+7. Controleer voor de gebruikte repository de branch protection: vereis een PR, menselijke goedkeuring, de CI-check `test` en opgeloste reviewconversaties. Instellingen en secrets worden niet automatisch overgenomen in een andere repository of fork.
 
 **Let op:** als organisatiebeleid, Copilot-entitlement of PAT-toestemming ontbreekt, kan de route veilig stoppen vóór toewijzing. Los dat op met een beheerder; verbreed niet zomaar tokenrechten.
 
@@ -80,7 +80,7 @@ Vraag de deelnemers om voorspellingen te doen: welke bestanden worden geraakt en
 
 ### 5. Controleer CI en review — 7–10 minuten
 
-Wacht op de `ci`-check en toon `npm test`. Gebruik daarna `quality-reviewer` voor een read-only beoordeling of vraag Copilot Code Review aan. Beoordeel zelf:
+Wacht op de `test`-check en toon `npm test`. Gebruik eventueel `quality-reviewer` voor een read-only beoordeling of vraag Copilot Code Review aan. Beoordeel zelf:
 
 - voldoen de wijzigingen aan alle acceptatiecriteria?
 - zijn de tests relevant en geslaagd?
@@ -136,4 +136,4 @@ In VS Code kan een deelnemer de gedeelde `.vscode/mcp.json` starten en de GitHub
 | Workflow vraagt details maar routeert niet | Vul de ontbrekende acceptatiecriteria aan; verwijder en voeg het routelabel opnieuw toe. |
 | Copilot wordt niet toegewezen | `GH_AW_AGENT_TOKEN`, fine-grained PAT-rechten, organisatiegoedkeuring en Copilot coding agent-toegang controleren. |
 | Agentic workflow faalt bij Copilot-aanroep | Copilot CLI/Copilot Requests-policy en het optionele `COPILOT_GITHUB_TOKEN` controleren. |
-| PR-check faalt | Bekijk de `ci`-log en laat de agent de concrete testfout oplossen; schakel checks niet uit om te kunnen mergen. |
+| PR-check faalt | Bekijk de log van de `test`-check en laat de agent de concrete testfout oplossen; schakel checks niet uit om te kunnen mergen. |
